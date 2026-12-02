@@ -17,8 +17,8 @@ export const tables: RefTable[] = [
       es: 'Tabla 310.12 — Acometidas y alimentadores monofásicos de viviendas',
     },
     description: {
-      en: 'Minimum conductor size for single-phase dwelling-unit services and feeders, by ampere rating. Applies only when no adjustment or correction factors are required — otherwise use Table 310.16.',
-      es: 'Calibre mínimo del conductor para acometidas y alimentadores monofásicos de viviendas, según el amperaje. Aplica solo cuando no se requieren factores de ajuste o corrección — de lo contrario use la Tabla 310.16.',
+      en: 'Minimum conductor size for single-phase dwelling-unit services and feeders, by ampere rating. Ratings 100–400 A use the 83% dwelling allowance (310.12); 60–90 A are sized straight from Table 310.16 at 75°C. Applies only when no adjustment or correction factors are required — otherwise use Table 310.16.',
+      es: 'Calibre mínimo del conductor para acometidas y alimentadores monofásicos de viviendas, según el amperaje. Los rangos de 100–400 A usan la reducción del 83% para viviendas (310.12); los de 60–90 A se dimensionan directamente de la Tabla 310.16 a 75°C. Aplica solo cuando no se requieren factores de ajuste o corrección — de lo contrario use la Tabla 310.16.',
     },
     columns: [
       { key: 'rating', label: { en: 'Rating (A)', es: 'Amperaje (A)' }, align: 'center' },
@@ -26,6 +26,10 @@ export const tables: RefTable[] = [
       { key: 'al', label: { en: 'Aluminum / Cu-Clad Al', es: 'Aluminio / Al rec. cobre' }, align: 'center' },
     ],
     rows: [
+      { rating: 60, cu: '6', al: '4' },
+      { rating: 70, cu: '4', al: '3' },
+      { rating: 80, cu: '4', al: '2' },
+      { rating: 90, cu: '3', al: '2' },
       { rating: 100, cu: '4', al: '2' },
       { rating: 110, cu: '3', al: '1' },
       { rating: 125, cu: '2', al: '1/0' },
@@ -38,8 +42,16 @@ export const tables: RefTable[] = [
       { rating: 350, cu: '350', al: '500' },
       { rating: 400, cu: '400', al: '600' },
     ],
-    highlightRows: [0, 5],
+    highlightRows: [4, 9],
     notes: [
+      {
+        type: 'callout',
+        kind: 'important',
+        text: {
+          en: 'Below 100 A the 83% dwelling allowance does NOT apply (310.12 covers 100–400 A), so the 60–90 A rows are sized straight from Table 310.16 at 75°C — confirm the breaker/lug is 75°C-rated. This is why a 90 A feeder needs larger copper (#3) than a 100 A service (#4): the 100 A row gets the 83% reduction and the 90 A row does not.',
+          es: 'Debajo de 100 A no aplica la reducción del 83% para viviendas (310.12 cubre 100–400 A), así que las filas de 60–90 A se dimensionan directamente de la Tabla 310.16 a 75°C — confirme que el interruptor/zapata sea de 75°C. Por eso un alimentador de 90 A requiere cobre más grande (#3) que un servicio de 100 A (#4): la fila de 100 A recibe la reducción del 83% y la de 90 A no.',
+        },
+      },
       {
         type: 'callout',
         kind: 'tip',
@@ -58,6 +70,53 @@ export const tables: RefTable[] = [
       },
     ],
     keywords: ['310.12', 'service', 'feeder', 'dwelling', 'conductor sizing', 'copper', 'aluminum', 'acometida', 'alimentador'],
+  },
+  {
+    slug: 'branch-circuit-ratings',
+    applies: ['residential', 'commercial'],
+    necRef: 'NEC 210.3 / 240.4(D)',
+    category: 'Conductor Sizing',
+    title: {
+      en: 'Common Branch-Circuit Ratings & Minimum Conductors',
+      es: 'Rangos comunes de circuitos derivados y conductor mínimo',
+    },
+    description: {
+      en: 'The breaker sets the circuit rating; the conductor must match it. For 15–30 A the small-conductor rule (240.4(D)) fixes the size no matter the higher ampacity in Table 310.16. Sizes assume 60/75°C terminations.',
+      es: 'El interruptor define el rango del circuito; el conductor debe corresponder. Para 15–30 A la regla de conductor pequeño (240.4(D)) fija el calibre sin importar la mayor ampacidad de la Tabla 310.16. Los calibres asumen terminaciones de 60/75°C.',
+    },
+    columns: [
+      { key: 'rating', label: { en: 'Circuit', es: 'Circuito' }, align: 'center' },
+      { key: 'cu', label: { en: 'Copper (min)', es: 'Cobre (mín)' }, align: 'center' },
+      { key: 'al', label: { en: 'Aluminum (min)', es: 'Aluminio (mín)' }, align: 'center' },
+      { key: 'use', label: { en: 'Typical loads', es: 'Cargas típicas' }, align: 'left' },
+    ],
+    rows: [
+      { rating: '15 A', cu: '#14', al: { en: '— (Cu only)', es: '— (solo Cu)' }, use: { en: 'Lighting, general receptacles (bedrooms, living areas)', es: 'Iluminación, receptáculos generales (recámaras, salas)' } },
+      { rating: '20 A', cu: '#12', al: { en: '— (Cu only)', es: '— (solo Cu)' }, use: { en: 'Kitchen/dining small-appliance, bath, laundry, garage, general receptacles', es: 'Aparatos pequeños de cocina/comedor, baño, lavandería, garaje, receptáculos' } },
+      { rating: '30 A', cu: '#10', al: '#8', use: { en: 'Electric dryer, water heater, 240 V baseboard heat, small A/C, EVSE (24 A)', es: 'Secadora eléctrica, calentador, calefacción 240 V, A/C chico, EVSE (24 A)' } },
+      { rating: '40 A', cu: '#8', al: '#6', use: { en: 'Range/cooktop, larger A/C, EVSE (32 A)', es: 'Estufa/parrilla, A/C más grande, EVSE (32 A)' } },
+      { rating: '50 A', cu: '#6', al: '#4', use: { en: 'Electric range, welder, EVSE (40 A), sub-feed to a small panel', es: 'Estufa eléctrica, soldadora, EVSE (40 A), subalimentación a panel chico' } },
+    ],
+    highlightRows: [0, 1],
+    notes: [
+      {
+        type: 'callout',
+        kind: 'important',
+        text: {
+          en: 'Small-conductor rule (240.4(D)): #14 Cu → 15 A max, #12 Cu → 20 A max, #10 Cu → 30 A max — the breaker can never exceed this even though 310.16 shows a higher ampacity. Aluminum is not used for 15–20 A branch circuits in practice (copper only).',
+          es: 'Regla de conductor pequeño (240.4(D)): #14 Cu → 15 A máx, #12 Cu → 20 A máx, #10 Cu → 30 A máx — el interruptor nunca puede exceder esto aunque la 310.16 muestre más ampacidad. En la práctica no se usa aluminio para circuitos derivados de 15–20 A (solo cobre).',
+        },
+      },
+      {
+        type: 'callout',
+        kind: 'note',
+        text: {
+          en: 'Continuous loads (on ≥3 hrs, e.g. EV charging): size the conductor and breaker to at least 125% of the load — so a continuous load tops out at 80% of the circuit (16 A on a 20 A circuit).',
+          es: 'Cargas continuas (encendidas ≥3 h, p. ej. carga de EV): dimensione conductor e interruptor a por lo menos 125% de la carga — así una carga continua llega máximo al 80% del circuito (16 A en uno de 20 A).',
+        },
+      },
+    ],
+    keywords: ['branch circuit', '210.3', '240.4', 'small conductor', 'ocpd', 'breaker', 'circuito derivado', '15a', '20a', '30a', 'awg'],
   },
   {
     slug: 'nec-250-66',

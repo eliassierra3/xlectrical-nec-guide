@@ -357,8 +357,8 @@ export const sections: Section[] = [
   {
     slug: 'generator-install',
     applies: ['residential', 'commercial'],
-    order: 17,
-    number: '17',
+    order: 18,
+    number: '18',
     category: 'requirements',
     necRef: 'NEC 702 / 445 / 250',
     title: {
@@ -898,8 +898,8 @@ export const sections: Section[] = [
   {
     slug: 'smoke-co-alarms',
     applies: ['residential', 'commercial'],
-    order: 19,
-    number: '19',
+    order: 20,
+    number: '20',
     category: 'requirements',
     necRef: 'NFPA 72 Ch. 29',
     title: {
@@ -1043,8 +1043,8 @@ export const sections: Section[] = [
   {
     slug: 'ev-charger',
     applies: ['residential', 'commercial'],
-    order: 16,
-    number: '16',
+    order: 17,
+    number: '17',
     category: 'table',
     necRef: 'NEC Article 625',
     title: {
@@ -1097,8 +1097,8 @@ export const sections: Section[] = [
   {
     slug: 'dwelling-receptacles-circuits',
     applies: ['residential'],
-    order: 12,
-    number: '12',
+    order: 13,
+    number: '13',
     category: 'requirements',
     necRef: 'NEC 210.52',
     title: {
@@ -1167,8 +1167,8 @@ export const sections: Section[] = [
   {
     slug: 'dwelling-load-calc',
     applies: ['residential'],
-    order: 13,
-    number: '13',
+    order: 14,
+    number: '14',
     category: 'table',
     necRef: 'NEC 220',
     title: {
@@ -1221,8 +1221,8 @@ export const sections: Section[] = [
   {
     slug: 'pools-spas',
     applies: ['residential', 'commercial'],
-    order: 18,
-    number: '18',
+    order: 19,
+    number: '19',
     category: 'requirements',
     necRef: 'NEC 680',
     title: {
@@ -1309,8 +1309,8 @@ export const sections: Section[] = [
   {
     slug: 'underground-burial',
     applies: ['residential', 'commercial'],
-    order: 15,
-    number: '15',
+    order: 16,
+    number: '16',
     category: 'table',
     necRef: 'NEC 300.5',
     title: {
@@ -1754,8 +1754,8 @@ export const sections: Section[] = [
   {
     slug: 'water-heater',
     applies: ['residential', 'commercial'],
-    order: 14,
-    number: '14',
+    order: 15,
+    number: '15',
     category: 'table',
     necRef: 'NEC Article 422',
     title: {
@@ -1809,6 +1809,108 @@ export const sections: Section[] = [
         text: {
           en: 'Before quoting a tankless unit, add up the load and check the service. A 27 kW unit is ~113 A on its own — it can exceed a 100 A service and force a panel or service upgrade. Always follow the installation manual.',
           es: 'Antes de cotizar una unidad sin tanque, suma la carga y revisa el servicio. Una unidad de 27 kW es ~113 A por sí sola — puede exceder un servicio de 100 A y obligar a un upgrade de panel o servicio. Sigue siempre el manual de instalación.',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'branch-circuits',
+    applies: ['residential', 'commercial'],
+    order: 12,
+    number: '12',
+    category: 'requirements',
+    necRef: 'NEC Article 210',
+    title: {
+      en: 'Branch Circuits — Fundamentals',
+      es: 'Circuitos derivados — fundamentos',
+    },
+    subtitle: {
+      en: 'Ratings, conductor sizing, the 80% rule, and multi-wire circuits.',
+      es: 'Rangos, calibre del conductor, la regla del 80% y circuitos multiconductor.',
+    },
+    keywords: ['210', 'branch circuit', 'circuito derivado', '240.4', 'small conductor', 'multiwire', 'mwbc', 'continuous load', '80%', '125%', 'ocpd', 'breaker', 'ampacity'],
+    blocks: [
+      {
+        type: 'paragraph',
+        text: {
+          en: 'A branch circuit is the wiring between the final overcurrent device (the breaker) and the outlets it feeds. Article 210 governs how it is rated, sized, and protected. A feeder is one step upstream — it carries power between the service and a panel or subpanel; the service is the utility-to-main connection. If it is protected by the last breaker before the devices, it is a branch circuit.',
+          es: 'Un circuito derivado es el cableado entre el dispositivo de sobrecorriente final (el interruptor) y las salidas que alimenta. El Artículo 210 define cómo se clasifica, dimensiona y protege. Un alimentador está un paso arriba — lleva energía entre la acometida y un panel o subpanel; la acometida es la conexión de la red al principal. Si lo protege el último interruptor antes de los equipos, es un circuito derivado.',
+        },
+      },
+      { type: 'heading', text: { en: 'The breaker sets the rating', es: 'El interruptor define el rango' } },
+      {
+        type: 'paragraph',
+        text: {
+          en: 'The rating of a branch circuit is the rating of its overcurrent device (210.3). The conductor must be able to carry that rating, and the receptacles installed on it are limited by it. Pick the breaker for the load, then size the conductor to match — never the other way around.',
+          es: 'El rango de un circuito derivado es el de su dispositivo de sobrecorriente (210.3). El conductor debe poder llevar ese rango, y los receptáculos instalados quedan limitados por él. Elija el interruptor según la carga y luego dimensione el conductor — nunca al revés.',
+        },
+      },
+      {
+        type: 'table',
+        tableSlug: 'branch-circuit-ratings',
+        caption: {
+          en: 'Common branch-circuit ratings and the minimum conductor for each.',
+          es: 'Rangos comunes de circuitos derivados y el conductor mínimo de cada uno.',
+        },
+      },
+      {
+        type: 'callout',
+        kind: 'important',
+        text: {
+          en: 'Small-conductor rule (240.4(D)): no matter what Table 310.16 allows, #14 Cu is capped at 15 A, #12 Cu at 20 A, and #10 Cu at 30 A. This is the single most common branch-circuit mistake — a 20 A breaker on #14.',
+          es: 'Regla de conductor pequeño (240.4(D)): sin importar lo que permita la Tabla 310.16, el #14 Cu se limita a 15 A, el #12 Cu a 20 A y el #10 Cu a 30 A. Este es el error más común en circuitos derivados — un interruptor de 20 A en #14.',
+        },
+      },
+      { type: 'heading', text: { en: 'The 80% rule — continuous loads', es: 'La regla del 80% — cargas continuas' } },
+      {
+        type: 'paragraph',
+        text: {
+          en: 'A continuous load is one expected to run for 3 hours or more (EV charging, electric heat, store and sign lighting). The conductor and the breaker must each be sized to at least 125% of that load (210.19(A), 210.20(A)). The practical shortcut: a continuous load may use no more than 80% of the circuit — 16 A on a 20 A circuit, 40 A on a 50 A circuit.',
+          es: 'Una carga continua es la que se espera funcione 3 horas o más (carga de EV, calefacción eléctrica, iluminación de letreros y comercio). El conductor y el interruptor deben dimensionarse a por lo menos 125% de esa carga (210.19(A), 210.20(A)). El atajo práctico: una carga continua no debe usar más del 80% del circuito — 16 A en uno de 20 A, 40 A en uno de 50 A.',
+        },
+      },
+      { type: 'heading', text: { en: 'Receptacles on the circuit', es: 'Receptáculos en el circuito' } },
+      {
+        type: 'list',
+        items: [
+          { en: '15 A circuit: use 15 A receptacles. 20 A circuit: 15 A or 20 A receptacles are both allowed (210.21(B)(3)).', es: 'Circuito de 15 A: use receptáculos de 15 A. Circuito de 20 A: se permiten receptáculos de 15 A o 20 A (210.21(B)(3)).' },
+          { en: 'A single receptacle on an individual branch circuit must be rated at least the circuit rating (210.21(B)(1)).', es: 'Un receptáculo único en un circuito derivado individual debe tener al menos el rango del circuito (210.21(B)(1)).' },
+          { en: 'Dwelling general-purpose circuits have no fixed receptacle count, but the two kitchen small-appliance circuits, the laundry circuit, and the bathroom circuit must stay dedicated to those loads (210.11(C), 210.23).', es: 'Los circuitos de uso general de vivienda no tienen número fijo de receptáculos, pero los dos circuitos de aparatos de cocina, el de lavandería y el de baño deben quedar dedicados a esas cargas (210.11(C), 210.23).' },
+          { en: 'Commercial: count 180 VA per receptacle strap when figuring the load (220.14(I)).', es: 'Comercial: cuente 180 VA por cada receptáculo al calcular la carga (220.14(I)).' },
+        ],
+      },
+      { type: 'heading', text: { en: 'Multi-wire branch circuits (MWBC)', es: 'Circuitos derivados multiconductor (MWBC)' } },
+      {
+        type: 'paragraph',
+        text: {
+          en: 'A multi-wire branch circuit shares one neutral between two hots on opposite legs (210.4). Done right it saves a conductor; done wrong it overloads the neutral or energizes it during service.',
+          es: 'Un circuito multiconductor comparte un neutro entre dos vivos en piernas opuestas (210.4). Bien hecho ahorra un conductor; mal hecho sobrecarga el neutro o lo energiza durante el servicio.',
+        },
+      },
+      {
+        type: 'list',
+        items: [
+          { en: 'The two hots must land on different legs/phases, or the shared neutral carries the sum of both and overheats.', es: 'Los dos vivos deben quedar en piernas/fases distintas, o el neutro compartido lleva la suma de ambos y se sobrecalienta.' },
+          { en: 'Provide a means to disconnect all the hots together — a handle tie or a 2-pole breaker (210.4(B)).', es: 'Provea un medio para desconectar todos los vivos juntos — una traba de manijas o un interruptor de 2 polos (210.4(B)).' },
+          { en: 'Pigtail the neutral at each device so removing a receptacle never opens the shared neutral (300.13(B)) — an open shared neutral can put 240 V across 120 V loads.', es: 'Haga coleta (pigtail) del neutro en cada dispositivo para que quitar un receptáculo nunca abra el neutro compartido (300.13(B)) — un neutro compartido abierto puede poner 240 V sobre cargas de 120 V.' },
+          { en: 'Group and identify the circuits at the panel (210.4(D)). AFCI protection for an MWBC usually needs 2-pole AFCI breakers.', es: 'Agrupe e identifique los circuitos en el panel (210.4(D)). La protección AFCI de un MWBC normalmente requiere interruptores AFCI de 2 polos.' },
+        ],
+      },
+      { type: 'heading', text: { en: 'Identification & protection', es: 'Identificación y protección' } },
+      {
+        type: 'list',
+        items: [
+          { en: 'Grounded (neutral) conductor: white or gray. Equipment ground: green or bare. Ungrounded (hot): any other color, kept consistent throughout the premises (210.5).', es: 'Conductor puesto a tierra (neutro): blanco o gris. Tierra de equipo: verde o desnudo. No puesto a tierra (vivo): cualquier otro color, consistente en todo el inmueble (210.5).' },
+          { en: 'Watch voltage drop: ~3% on a branch circuit (5% total with the feeder) is the recommended target (210.19 informational note) — it matters on long runs and EV circuits.', es: 'Vigile la caída de voltaje: ~3% en el circuito derivado (5% total con el alimentador) es la meta recomendada (nota informativa 210.19) — importa en tramos largos y circuitos de EV.' },
+          { en: 'GFCI (210.8) and AFCI (210.12) protection apply by location — see the GFCI and AFCI sections. For where receptacles and circuits are required in a dwelling, see "Dwelling Receptacles & Required Branch Circuits."', es: 'La protección GFCI (210.8) y AFCI (210.12) aplica por ubicación — vea las secciones de GFCI y AFCI. Para dónde se requieren receptáculos y circuitos en vivienda, vea "Receptáculos y circuitos derivados requeridos en vivienda."' },
+        ],
+      },
+      {
+        type: 'callout',
+        kind: 'tip',
+        text: {
+          en: 'Estimating shortcut: match the breaker to the load, size the wire from the table, then check two things — the 240.4(D) cap for 15–30 A, and the 80% limit for anything continuous (EV, heat). Those two catch most red-tagged circuits.',
+          es: 'Atajo para cotizar: ajuste el interruptor a la carga, dimensione el cable con la tabla y revise dos cosas — el tope de 240.4(D) para 15–30 A y el límite del 80% para cargas continuas (EV, calefacción). Esas dos atrapan la mayoría de circuitos rechazados.',
         },
       },
     ],
