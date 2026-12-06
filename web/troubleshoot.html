@@ -274,7 +274,7 @@
   var newBtn = document.getElementById("newBtn");
   var offline = document.getElementById("offline");
 
-  var PIN = localStorage.getItem("xlec_pin") || "";
+  var PIN = "";  // kept only in memory — the code is required every time the app is opened (not remembered)
   var photos = [];
   var apiHistory = [];
   var busy = false;
@@ -476,7 +476,7 @@
       body: JSON.stringify({ pin: val, validate: true })
     }).then(function (resp) {
       enterBtn.disabled = false; enterBtn.textContent = t("enter");
-      if (resp.ok) { PIN = val; localStorage.setItem("xlec_pin", val); showApp(); }
+      if (resp.ok) { PIN = val; showApp(); }
       else if (resp.status === 401) { gateErr.textContent = t("badPin"); }
       else { return resp.json().then(function (j) { gateErr.textContent = (j && j.message) || t("netErr"); }).catch(function () { gateErr.textContent = t("netErr"); }); }
     }).catch(function () { enterBtn.disabled = false; enterBtn.textContent = t("enter"); gateErr.textContent = t("netErr"); });
@@ -502,7 +502,8 @@
 
   // ---------- init ----------
   applyI18n(); updateOnline(); updateSendState(); renderGreeting();
-  if (PIN) { showApp(); } else { gate.style.display = "flex"; setTimeout(function () { pinInput.focus(); }, 200); }
+  try { localStorage.removeItem("xlec_pin"); } catch (e) {}  // purge any PIN stored by older versions
+  gate.style.display = "flex"; setTimeout(function () { pinInput.focus(); }, 200);
 })();
 </script>
 </body>
