@@ -72,6 +72,9 @@
     background: rgba(244,245,247,.92); backdrop-filter: saturate(1.3) blur(8px); border-bottom: 1px solid var(--line);
   }
   .hdr-ava { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  .hdr-back { flex: 0 0 auto; display: inline-flex; align-items: center; text-decoration: none; border: 1px solid var(--line); background: #fff; color: var(--purple); font-weight: 700; font-size: 13px; padding: 8px 10px; border-radius: 10px; min-height: 38px; white-space: nowrap; }
+  .hdr-back:active { background: #f0f0f3; }
+  @media (max-width: 440px) { header .sub { display: none; } .hdr-back { padding: 8px 8px; } }
   .brandname { font-size: 18px; font-weight: 800; color: var(--purple); line-height: 1.1; }
   header .sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; letter-spacing: .3px; text-transform: uppercase; }
   header .spacer { flex: 1; }
@@ -166,6 +169,7 @@
 <!-- ===================== APP ===================== -->
 <div id="app">
   <header class="bar">
+    <a class="hdr-back" href="./" data-i18n="backShort" aria-label="Guía NEC">← Guía</a>
     <img class="hdr-ava" src="sparky-head.png" alt="Sparky" />
     <div>
       <div class="brandname">Sparky</div>
@@ -208,6 +212,7 @@
       gateNote: "Pídele el código a la oficina. Sparky es apoyo — la seguridad y el criterio en sitio son siempre tuyos.",
       backGuide: "← Volver a la Guía NEC",
       subhead: "Asistente de Campo",
+      backShort: "← Guía",
       newChat: "Nueva",
       offline: "Sin internet — Sparky necesita conexión.",
       askPlaceholder: "¿Qué está pasando?",
@@ -229,6 +234,7 @@
       gateNote: "Ask the office for the code. Sparky is support — on-site safety and judgment are always yours.",
       backGuide: "← Back to the NEC Guide",
       subhead: "Field Assistant",
+      backShort: "← Guide",
       newChat: "New",
       offline: "No internet — Sparky needs a connection.",
       askPlaceholder: "What's going on?",
