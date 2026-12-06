@@ -1,9 +1,9 @@
-# Asistente de Campo (Field Assistant) — Guía de configuración
+# Sparky — Asistente de Campo · Guía de configuración
 
-El **Asistente de Campo** es el troubleshooter con IA dentro de la Guía NEC. Un
-técnico abre el link, escribe un PIN, envía una **foto** (panel, breaker, equipo,
-conexión) y pregunta **qué puede estar pasando**. Claude analiza la foto y responde
-con seguridad primero, causas probables y qué revisar.
+**Sparky** es el asistente de campo con IA dentro de la Guía NEC. Un técnico abre el
+link, escribe un PIN, envía una **foto** (panel, breaker, equipo, conexión) y le
+pregunta a Sparky **qué puede estar pasando**. Sparky analiza la foto y responde con
+seguridad primero, causas probables y qué revisar — guiándolo paso a paso.
 
 - Los técnicos **no necesitan cuenta de Claude**. Las consultas se cobran a **tu
   cuenta de API de Anthropic** (la llave vive solo en el servidor de Netlify).
@@ -49,7 +49,7 @@ función tome las variables nuevas).
 ## Usar y compartir
 
 - Link directo: **https://xlectricalnecguide.netlify.app/troubleshoot.html**
-  (o toca la tarjeta **"Asistente de Campo"** en el inicio de la Guía NEC).
+  (o toca la tarjeta **"Sparky"** en el inicio de la Guía NEC).
 - Dale a tus técnicos **el link + el PIN**. En el teléfono pueden usar
   **"Agregar a pantalla de inicio"** para tenerlo como app.
 - Funciona en español o inglés — responde en el idioma en que escriba el técnico.

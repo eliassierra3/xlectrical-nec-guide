@@ -3614,10 +3614,10 @@ function homeView(){
   return '<section class="hero"><div class="eyebrow">'+esc(ui().heroEyebrow)+'</div>'+
     '<h1>NEC Field Reference Guide</h1><p>'+esc(ui().heroLead)+'</p></section>'+
     filterBar()+
-    '<div class="section-title">'+dl(LANG,'Field Assistant','Asistente de Campo')+'</div><div class="grid">'+
-      '<a class="card" href="troubleshoot.html"><div class="card-top"><span class="num">🔧</span>'+audTag(['residential','commercial'])+'</div>'+
+    '<div class="section-title">'+dl(LANG,'Sparky — Field Assistant','Sparky — Asistente de Campo')+'</div><div class="grid">'+
+      '<a class="card" href="troubleshoot.html"><div class="card-top"><span class="num" style="overflow:hidden;padding:0"><img src="sparky-head.png" alt="Sparky" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" /></span>'+audTag(['residential','commercial'])+'</div>'+
       '<div class="card-tags"><span class="chip reference">'+esc(dl(LANG,'AI · Photo','IA · Foto'))+'</span><span class="badge">'+dl(LANG,'Troubleshooting','Diagnóstico')+'</span></div>'+
-      '<h3>'+dl(LANG,'Field Troubleshooter','Asistente de Campo')+'</h3><p>'+dl(LANG,'Send a photo and ask what might be happening — safe, step-by-step help.','Envía una foto y pregunta qué puede estar pasando — ayuda segura, paso a paso.')+'</p></a>'+
+      '<h3>'+dl(LANG,'Ask Sparky','Pregúntale a Sparky')+'</h3><p>'+dl(LANG,'Send a photo and ask what might be happening — Sparky walks you through it, safely.','Envía una foto y pregunta qué puede estar pasando — Sparky te guía, con seguridad primero.')+'</p></a>'+
     '</div>'+
     '<div class="section-title">'+dl(LANG,'Calculators','Calculadoras')+'</div><div class="grid">'+
       '<a class="card" href="#/calc/conduit"><div class="card-top"><span class="num">∑</span>'+audTag(['residential','commercial'])+'</div>'+
@@ -3704,7 +3704,7 @@ function renderResults(q){
 function renderNav(){
   var route = location.hash || "#/";
   var html = '<a class="navlink'+(route==="#/"||route===""?" active":"")+'" href="#/"><span class="n">⌂</span><span class="t">'+esc(ui().home)+'</span></a>';
-  html += '<a class="navlink" href="troubleshoot.html"><span class="n">🔧</span><span class="t">'+dl(LANG,'Field Assistant','Asistente de Campo')+'</span></a>';
+  html += '<a class="navlink" href="troubleshoot.html"><span class="n"><img src="sparky-head.png" alt="" style="width:20px;height:20px;border-radius:50%;object-fit:cover;vertical-align:middle" /></span><span class="t">Sparky</span></a>';
   html += '<div class="group">'+esc(ui().guide)+'</div>';
   SECTIONS.forEach(function(s){
     var active = route==="#/section/"+s.slug ? " active" : "";
