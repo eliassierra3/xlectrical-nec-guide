@@ -11,10 +11,23 @@
   publish = "web"
   command = "echo 'Static PWA — publishing web/ as-is (built by standalone/build.py).'"
 
+# Serverless functions. The Field Assistant (AI troubleshooter) proxy lives in
+# netlify/functions/troubleshoot.mjs and is routed at /api/troubleshoot.
+# It needs two environment variables set in the Netlify UI:
+#   ANTHROPIC_API_KEY  (from console.anthropic.com — pay-as-you-go)
+#   ACCESS_PIN         (a shared code the technicians type to get in)
+[functions]
+  directory = "netlify/functions"
+
 # Never let the CDN serve a stale shell or service worker — that's what makes
 # an installed PWA pick up new content promptly.
 [[headers]]
   for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/troubleshoot.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
