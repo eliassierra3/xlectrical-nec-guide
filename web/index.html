@@ -97,12 +97,14 @@
   .search .s-ic { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); }
   .results { position: absolute; top: 46px; left: 0; right: 0; background: var(--surface);
     border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; z-index: 50; }
-  .results a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  .results a { display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; border-bottom: 1px solid var(--border); }
   .results a:last-child { border-bottom: 0; }
   .results a:hover { background: var(--surface-2); }
   .results .r-ref { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--brand-strong);
-    background: var(--brand-soft); padding: 2px 7px; border-radius: 6px; flex: 0 0 auto; }
-  .results .r-t { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    background: var(--brand-soft); padding: 2px 7px; border-radius: 6px; flex: 0 0 auto; margin-top: 1px;
+    max-width: 42%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .results .r-t { font-size: 13.5px; flex: 1 1 auto; min-width: 0; line-height: 1.3;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .results .r-empty { padding: 14px; color: var(--muted); font-size: 13px; }
   .spacer { flex: 1 1 auto; }
   .lang-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface); }
@@ -3751,6 +3753,7 @@ function render(){
   renderNav();
   window.scrollTo(0,0);
   closeSidebar();
+  var _rb = document.getElementById("results"); if(_rb){ _rb.hidden = true; }
 }
 function applyChrome(){
   document.getElementById("search").placeholder = ui().search;
@@ -3801,6 +3804,17 @@ document.addEventListener("click", function(e){
   if(e.target.closest && e.target.closest(".bxc-add")){ syncBoxCalc(); BOX.rows.push({ size: "12", qty: 1 }); render(); return; }
   var bxd = e.target.closest ? e.target.closest(".bxc-del") : null;
   if(bxd){ syncBoxCalc(); var bdi = parseInt(bxd.getAttribute("data-idx"),10); BOX.rows.splice(bdi,1); if(!BOX.rows.length) BOX.rows=[{ size:"12", qty:4 }]; render(); return; }
+});
+// Navigate from a search result on pointerdown — before the focus-out timer can hide the
+// dropdown and swallow the tap (this is why clicking a result did nothing on mobile).
+document.addEventListener("pointerdown", function(e){
+  var a = e.target.closest ? e.target.closest(".results a[href]") : null;
+  if(!a) return;
+  e.preventDefault();
+  var box = document.getElementById("results"); if(box){ box.hidden = true; }
+  var s = document.getElementById("search"); if(s){ s.value = ""; }
+  var href = a.getAttribute("href");
+  if(href){ if(location.hash === href){ render(); } else { location.hash = href; } }
 });
 document.addEventListener("input", function(e){
   if(e.target.id==="search"){ renderResults(e.target.value); return; }
