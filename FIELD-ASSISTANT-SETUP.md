@@ -24,7 +24,7 @@ seguridad primero, causas probables y qué revisar — guiándolo paso a paso.
 2. Ve a **Billing / Plans** y agrega una tarjeta. **Recomendado:** pon un
    **límite de gasto mensual** (ej. $20) para dormir tranquilo.
 3. Ve a **API keys → Create Key**, ponle un nombre (ej. "Field Assistant") y
-   **copia la llave** (empieza con `sk-ant-...`). Guárdala; no se vuelve a mostrar.
+   copia la llave. Guárdala en un lugar seguro; no se vuelve a mostrar.
 
 ### 2) Publicar el código
 El backend y la página ya están en el repo. Solo súbelo como siempre:
@@ -38,8 +38,14 @@ Environment variables → Add a variable**, agrega estas dos:
 
 | Key | Value |
 |-----|-------|
-| `ANTHROPIC_API_KEY` | tu llave `sk-ant-...` del paso 1 |
-| `ACCESS_PIN` | un código que tú elijas (ej. `4821`) |
+| `ANTHROPIC_API_KEY` | la llave privada que creaste en el paso 1 |
+| `ACCESS_PIN` | un código privado, único y difícil de adivinar |
+
+Marca ambas variables como secretas y limita su ámbito a **Functions**. Solo
+la función de Sparky las necesita en tiempo de ejecución; no las agregues al
+ámbito **Builds** ni a los archivos del sitio. Para pruebas locales usa un
+archivo `.env` no versionado. Si publicaste una llave o un PIN, reemplázalos
+y revoca la llave antigua; quitar los valores del repositorio no los invalida.
 
 Luego ve a **Deploys → Trigger deploy → Clear cache and deploy site** (para que la
 función tome las variables nuevas).
